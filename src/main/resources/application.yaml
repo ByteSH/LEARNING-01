@@ -1,3 +1,13 @@
 spring:
   application:
     name: LEARNING-01
+
+
+server:
+  port: 8080
+
+logging:
+  level:
+    net:
+      connect:
+        Connect: DEBUG
