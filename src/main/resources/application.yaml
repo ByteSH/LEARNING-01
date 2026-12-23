@@ -2,12 +2,35 @@ spring:
   application:
     name: LEARNING-01
 
+  # MySQL configuration. DB_NAME / DB_USERNAME / DB_PASSWORD can be overridden
+  # via environment variables; defaults are used otherwise.
+  datasource:
+    url: jdbc:mysql://localhost:3306/${DB_NAME:learning01}?createDatabaseIfNotExist=true&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:system}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # Run Hibernate schema update first, then data.sql (seed data)
+  jpa:
+    hibernate:
+      ddl-auto: update
+    defer-datasource-initialization: true
+    open-in-view: false
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # Run src/main/resources/data.sql on every startup
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:data.sql
+      encoding: UTF-8
 
 server:
   port: 8080
 
 logging:
   level:
-    net:
-      connect:
-        Connect: DEBUG
+    com.learning.LEARNING_01: DEBUG
